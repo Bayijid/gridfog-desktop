@@ -15,9 +15,9 @@
   "homepage": "https://github.com/Bayijid/gridfog-desktop#readme",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win",
-    "build:portable": "electron-builder --win portable",
-    "build:nsis": "electron-builder --win nsis",
+    "build": "electron-builder --win --publish never",
+    "build:portable": "electron-builder --win portable --publish never",
+    "build:nsis": "electron-builder --win nsis --publish never",
     "build:dir": "electron-builder --win dir"
   },
   "build": {
@@ -50,10 +50,15 @@
     "nsis": {
       "artifactName": "Gridfog-Setup.exe",
       "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Gridfog"
+      "shortcutName": "Gridfog",
+      "uninstallDisplayName": "Gridfog",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
     },
     "files": [
       "main.js",
