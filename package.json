@@ -1,0 +1,84 @@
+{
+  "name": "gridfog-desktop",
+  "version": "1.0.0",
+  "description": "Windows Desktop client for Gridfog Live Chat with real-time Pusher/Reverb WebSocket inspection, always-on-top corner popups, audio chimes, click-to-open conversations, and smart own-message filtering.",
+  "main": "main.js",
+  "author": "Bayijid <thebayijid@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Bayijid/gridfog-desktop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Bayijid/gridfog-desktop/issues"
+  },
+  "homepage": "https://github.com/Bayijid/gridfog-desktop#readme",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "build:portable": "electron-builder --win portable",
+    "build:nsis": "electron-builder --win nsis",
+    "build:dir": "electron-builder --win dir"
+  },
+  "build": {
+    "appId": "com.gridfog.desktop",
+    "productName": "Gridfog",
+    "copyright": "Copyright © 2026 Bayijid",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Gridfog-Portable.exe"
+    },
+    "nsis": {
+      "artifactName": "Gridfog-Setup.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Gridfog"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "popup.html",
+      "change-url.html",
+      "assets/icon.ico",
+      "assets/icon.png",
+      "assets/tray.png",
+      "assets/chime.wav",
+      "assets/favicon.svg"
+    ]
+  },
+  "keywords": [
+    "gridfog",
+    "live-chat",
+    "desktop-app",
+    "electron",
+    "windows-notifications",
+    "always-on-top",
+    "laravel-reverb",
+    "customer-support"
+  ],
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
+  }
+}
