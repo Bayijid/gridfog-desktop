@@ -84,3 +84,9 @@ gridfog-desktop/
 ## License
 
 Licensed under the [MIT License](LICENSE) — Copyright © 2026 Bayijid.
+
+---
+
+## More Works
+
+- [AnyChat Desktop](https://github.com/Dsx7/AnyChatDesktop) — Windows desktop client for AnyChat with real-time WebSocket notifications, audio chimes, and sender filtering.
