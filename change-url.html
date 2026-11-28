@@ -4,29 +4,53 @@
   <meta charset="UTF-8">
   <title>Change Gridfog Web Address</title>
   <style>
+    :root {
+      --gf-dark: #120805;
+      --gf-rail-raised: #2a1a12;
+      --gf-rail-line: #33221a;
+      --gf-cream: #fff1e6;
+      --gf-rail-ink: #b3a49a;
+      --gf-orange: #ff6a1a;
+      --gf-orange-light: #ff8a3d;
+      --gf-red: #c21800;
+    }
+
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
-      background: #18181b;
-      color: #f4f4f5;
+      background: var(--gf-dark);
+      color: var(--gf-cream);
       padding: 20px;
       margin: 0;
     }
-    h2 { font-size: 16px; margin-top: 0; margin-bottom: 10px; }
-    p { font-size: 13px; color: #a1a1aa; line-height: 1.4; margin-bottom: 16px; }
-    label { font-size: 12px; font-weight: 600; display: block; margin-bottom: 6px; color: #fdba74; }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .header img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+    }
+    h2 { font-size: 16px; margin: 0; color: var(--gf-cream); }
+    p { font-size: 13px; color: var(--gf-rail-ink); line-height: 1.45; margin-bottom: 16px; }
+    p strong { color: var(--gf-orange-light); }
+    label { font-size: 12px; font-weight: 600; display: block; margin-bottom: 6px; color: var(--gf-orange-light); }
     input[type="text"] {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 6px;
-      background: #27272a;
-      border: 1px solid #3f3f46;
-      color: #fff;
+      border-radius: 8px;
+      background: var(--gf-rail-raised);
+      border: 1px solid var(--gf-rail-line);
+      color: var(--gf-cream);
       font-size: 14px;
       outline: none;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      transition: border-color 0.15s;
     }
     input[type="text"]:focus {
-      border-color: #ea580c;
+      border-color: var(--gf-orange);
     }
     .btn-group {
       display: flex;
@@ -35,26 +59,32 @@
     }
     button {
       padding: 8px 16px;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       border: none;
+      transition: opacity 0.15s, transform 0.1s;
     }
+    button:active { transform: scale(0.98); }
     .btn-cancel {
-      background: #3f3f46;
-      color: #f4f4f5;
+      background: var(--gf-rail-raised);
+      border: 1px solid var(--gf-rail-line);
+      color: var(--gf-rail-ink);
     }
-    .btn-cancel:hover { background: #52525b; }
+    .btn-cancel:hover { color: var(--gf-cream); border-color: rgba(255, 106, 26, 0.35); }
     .btn-save {
-      background: #c94a06;
+      background: linear-gradient(135deg, var(--gf-orange-light) 0%, var(--gf-orange) 55%, var(--gf-red) 100%);
       color: #ffffff;
     }
-    .btn-save:hover { background: #ea580c; }
+    .btn-save:hover { opacity: 0.92; }
   </style>
 </head>
 <body>
-  <h2>Change Web Address / URL</h2>
+  <div class="header">
+    <img src="assets/tray.png" alt="Gridfog" />
+    <h2>Change Web Address / URL</h2>
+  </div>
   <p>Default address is set to <strong>https://chat.gridfog.com/</strong>. If you use a self-hosted instance or custom domain, update it below.</p>
 
   <label for="urlInput">Target Web URL:</label>

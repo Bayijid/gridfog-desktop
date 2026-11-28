@@ -238,6 +238,7 @@ function createMainWindow() {
     minWidth: 820,
     minHeight: 600,
     title: 'Gridfog Desktop',
+    backgroundColor: '#fcf9f6',
     icon: iconPath,
     autoHideMenuBar: false,
     webPreferences: {
@@ -614,8 +615,9 @@ function openChangeUrlDialog() {
 
   changeUrlWindow = new BrowserWindow({
     width: 480,
-    height: 250,
+    height: 265,
     title: 'Change Gridfog Web Address',
+    backgroundColor: '#120805',
     parent: mainWindow,
     modal: true,
     resizable: false,

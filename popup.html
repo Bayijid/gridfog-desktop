@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gridfog Notification</title>
   <style>
+    :root {
+      --gf-paper: #fcf9f6;
+      --gf-cream: #fff1e6;
+      --gf-dark: #120805;
+      --gf-rail-raised: #2a1a12;
+      --gf-rail-line: #33221a;
+      --gf-rail-ink: #b3a49a;
+      --gf-orange: #ff6a1a;
+      --gf-orange-light: #ff8a3d;
+      --gf-red: #c21800;
+      --gf-positive: #1e7b4f;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -27,16 +40,16 @@
     .toast-container {
       width: 100%;
       height: 100%;
-      background: rgba(24, 24, 27, 0.95);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(18, 8, 5, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 106, 26, 0.35);
       border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 14px 36px rgba(18, 8, 5, 0.65), 0 0 18px rgba(255, 106, 26, 0.14);
       display: flex;
       flex-direction: column;
       padding: 12px 14px;
-      color: #f4f4f5;
+      color: var(--gf-cream);
       cursor: pointer;
       position: relative;
       transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
@@ -44,8 +57,8 @@
     }
 
     .toast-container:hover {
-      background: rgba(30, 30, 35, 0.98);
-      border-color: rgba(234, 88, 12, 0.8);
+      background: rgba(34, 18, 12, 0.98);
+      border-color: var(--gf-orange);
       transform: translateY(-2px);
     }
 
@@ -78,50 +91,51 @@
     .app-icon {
       width: 18px;
       height: 18px;
-      border-radius: 4px;
+      border-radius: 5px;
     }
 
     .app-name {
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #fb923c;
+      letter-spacing: 0.7px;
+      color: var(--gf-orange-light);
     }
 
     .tag-badge {
       font-size: 9.5px;
       font-weight: 700;
       text-transform: uppercase;
-      padding: 1px 6px;
+      padding: 1.5px 6px;
       border-radius: 4px;
       letter-spacing: 0.5px;
       display: none;
     }
 
-    .tag-teammate {
-      background: #059669;
-      color: #ecfdf5;
-    }
-
     .tag-customer {
-      background: #c94a06;
-      color: #fff7ed;
+      background: linear-gradient(135deg, var(--gf-orange-light), var(--gf-orange), var(--gf-red));
+      color: #ffffff;
     }
 
     .tag-bot {
-      background: #7c3aed;
-      color: #f5f3ff;
+      background: var(--gf-rail-raised);
+      border: 1px solid rgba(255, 138, 61, 0.55);
+      color: var(--gf-orange-light);
+    }
+
+    .tag-teammate {
+      background: var(--gf-positive);
+      color: #ecfdf5;
     }
 
     .tag-assigned {
-      background: #d97706;
+      background: linear-gradient(135deg, var(--gf-orange), var(--gf-red));
       color: #ffffff;
     }
 
     .time-badge {
       font-size: 10px;
-      color: #a1a1aa;
+      color: var(--gf-rail-ink);
       margin-left: auto;
       margin-right: 4px;
       white-space: nowrap;
@@ -130,7 +144,7 @@
     .close-btn {
       background: transparent;
       border: none;
-      color: #a1a1aa;
+      color: var(--gf-rail-ink);
       font-size: 16px;
       cursor: pointer;
       padding: 0 4px;
@@ -140,8 +154,8 @@
     }
 
     .close-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.12);
+      color: var(--gf-cream);
+      background: rgba(255, 106, 26, 0.22);
     }
 
     .content-row {
@@ -156,16 +170,16 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #c94a06, #ff8a3d);
+      background: linear-gradient(135deg, var(--gf-orange-light) 0%, var(--gf-orange) 55%, var(--gf-red) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(201, 74, 6, 0.45);
+      box-shadow: 0 2px 10px rgba(255, 106, 26, 0.4);
       overflow: hidden;
       font-weight: 700;
       font-size: 14px;
-      color: #fff;
+      color: #ffffff;
     }
 
     .avatar-img {
@@ -192,7 +206,7 @@
     .msg-title {
       font-size: 13.5px;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--gf-cream);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -201,7 +215,7 @@
 
     .msg-body {
       font-size: 12px;
-      color: #d4d4d8;
+      color: #e6d5c9;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -216,7 +230,7 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--gf-rail-line);
       border-bottom-left-radius: 12px;
       border-bottom-right-radius: 12px;
       overflow: hidden;
@@ -224,7 +238,7 @@
 
     .progress-bar {
       height: 100%;
-      background: linear-gradient(90deg, #c94a06, #ff8a3d);
+      background: linear-gradient(90deg, var(--gf-orange-light) 0%, var(--gf-orange) 55%, var(--gf-red) 100%);
       width: 100%;
       transform-origin: left;
       animation: progressCountdown 6s linear forwards;
@@ -371,22 +385,22 @@
         tagBadge.textContent = 'ASSIGNED';
         tagBadge.className = 'tag-badge tag-assigned';
         tagBadge.style.display = 'inline-block';
-        avatarWrap.style.background = 'linear-gradient(135deg, #d97706, #ef4444)';
+        avatarWrap.style.background = 'linear-gradient(135deg, #FF6A1A, #C21800)';
       } else if (data.isTeammate) {
         tagBadge.textContent = 'TEAMMATE';
         tagBadge.className = 'tag-badge tag-teammate';
         tagBadge.style.display = 'inline-block';
-        avatarWrap.style.background = 'linear-gradient(135deg, #10b981, #06b6d4)';
+        avatarWrap.style.background = 'linear-gradient(135deg, #1e7b4f, #10b981)';
       } else if (data.isBotChat) {
         tagBadge.textContent = 'AI CHAT';
         tagBadge.className = 'tag-badge tag-bot';
         tagBadge.style.display = 'inline-block';
-        avatarWrap.style.background = 'linear-gradient(135deg, #7c3aed, #f97316)';
+        avatarWrap.style.background = 'linear-gradient(135deg, #FF8A3D, #FF6A1A, #C21800)';
       } else {
         tagBadge.textContent = 'CUSTOMER';
         tagBadge.className = 'tag-badge tag-customer';
         tagBadge.style.display = 'inline-block';
-        avatarWrap.style.background = 'linear-gradient(135deg, #c94a06, #ff8a3d)';
+        avatarWrap.style.background = 'linear-gradient(135deg, #FF8A3D, #FF6A1A, #C21800)';
       }
 
       if (data.icon && typeof data.icon === 'string' && data.icon.startsWith('http')) {
