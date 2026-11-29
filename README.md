@@ -23,10 +23,12 @@ A dedicated Windows desktop client for **Gridfog Live Chat** (`https://chat.grid
 
 ## Downloads & Installation
 
-Ready-to-run executables are published in **GitHub Releases**:
+Dedicated **Windows 7 Edition** builds (`Electron 22.3.27` / Chromium 108, universal 32-bit & 64-bit Windows 7 SP1+ support) are published in **GitHub Releases** under the `v1.0.0-win7` release:
 
-1. **Portable Edition** (`Gridfog-Portable.exe`): Run directly with zero installation steps.
-2. **Installer Edition** (`Gridfog-Setup.exe`): Installs to Windows with Start Menu and Desktop shortcuts.
+1. **Portable Edition** (`Gridfog-Win7-Portable.exe`): Run directly on 32-bit or 64-bit Windows 7 without installation.
+2. **Installer Edition** (`Gridfog-Win7-Setup.exe`): Full Windows 7 Setup Wizard with Start Menu, Desktop shortcut, custom directory selection, and Windows Add/Remove Programs uninstaller.
+
+*(For Windows 10 / 11 PCs, use the main [v1.0.0 release](https://github.com/Bayijid/gridfog-desktop/releases/tag/v1.0.0).)*
 
 ---
 

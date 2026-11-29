@@ -32,23 +32,25 @@
         {
           "target": "portable",
           "arch": [
-            "x64"
+            "x64",
+            "ia32"
           ]
         },
         {
           "target": "nsis",
           "arch": [
-            "x64"
+            "x64",
+            "ia32"
           ]
         }
       ],
       "icon": "assets/icon.ico"
     },
     "portable": {
-      "artifactName": "Gridfog-Portable.exe"
+      "artifactName": "Gridfog-Win7-Portable.exe"
     },
     "nsis": {
-      "artifactName": "Gridfog-Setup.exe",
+      "artifactName": "Gridfog-Win7-Setup.exe",
       "oneClick": false,
       "perMachine": false,
       "allowElevation": true,
@@ -83,7 +85,7 @@
     "customer-support"
   ],
   "devDependencies": {
-    "electron": "^35.0.0",
+    "electron": "22.3.27",
     "electron-builder": "^26.18.0"
   }
 }

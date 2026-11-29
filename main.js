@@ -37,6 +37,7 @@ let mainWindow = null;
 let popupWindow = null;
 let tray = null;
 let changeUrlWindow = null;
+let lastBalloonChatInfo = null;
 
 // Config path
 const configPath = path.join(app.getPath('userData'), 'gridfog-config.json');
@@ -115,6 +116,7 @@ function ensurePopupWindow(callback) {
     y,
     frame: false,
     transparent: true,
+    hasShadow: false,
     alwaysOnTop: true,
     skipTaskbar: true,
     resizable: false,
@@ -252,8 +254,20 @@ function createMainWindow() {
   });
 
   const userAgent =
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36';
   mainWindow.webContents.setUserAgent(userAgent);
+
+  // Polyfill Tailwind v4 CSS rules that lack color-mix() in Chromium 108 (Windows 7)
+  mainWindow.webContents.on('did-finish-load', () => {
+    mainWindow.webContents
+      .insertCSS(
+        '@supports not (color: color-mix(in lab, red, red)) { ' +
+          '.formatted-text code { background: rgba(27, 14, 8, 0.12) !important; padding: 0.1em 0.35em; } ' +
+          '.formatted-text hr { border-top-color: rgba(27, 14, 8, 0.25) !important; } ' +
+          '}'
+      )
+      .catch(() => {});
+  });
 
   const ses = session.fromPartition(SESSION_PARTITION);
   ses.setPermissionRequestHandler((webContents, permission, callback) => {
@@ -453,9 +467,10 @@ function buildAppMenu() {
             dialog.showMessageBox(mainWindow, {
               type: 'info',
               title: 'About Gridfog Desktop',
-              message: 'Gridfog Desktop Client v1.0.0',
+              message: 'Gridfog Desktop Client v1.0.0 (Windows 7 Edition)',
               detail:
                 'Smart Filter & Realtime Rules:\n' +
+                '• Built on Electron 22 (Chromium 108) for Windows 7 SP1+ (x86/x64)\n' +
                 '• Authorized user email & password login with persistent session\n' +
                 '• Your own outgoing replies are suppressed automatically\n' +
                 '• Customer messages (queue, assigned & AI bot chats) trigger alerts\n' +
@@ -569,6 +584,14 @@ function createTray() {
   tray.on('double-click', () => {
     restoreMainWindow();
   });
+
+  tray.on('balloon-click', () => {
+    if (lastBalloonChatInfo) {
+      openAndSelectChat(lastBalloonChatInfo);
+    } else {
+      restoreMainWindow();
+    }
+  });
 }
 
 function restoreMainWindow() {
@@ -680,23 +703,37 @@ function triggerIncomingNotification({
     console.error('Error showing popup toast:', e);
   }
 
-  // 3. Windows Native Toast Notification
-  if (config.nativeToastEnabled && Notification.isSupported()) {
-    try {
-      const nativeNotif = new Notification({
-        title: brandName ? `${notifTitle} • ${brandName}` : notifTitle,
-        body: notifBody,
-        icon: path.join(__dirname, 'assets', 'icon.png'),
-        silent: !config.soundEnabled
-      });
+  // 3. Windows Native Toast Notification (or Windows 7 Tray Balloon fallback when popup disabled)
+  if (config.nativeToastEnabled) {
+    if (Notification.isSupported()) {
+      try {
+        const nativeNotif = new Notification({
+          title: brandName ? `${notifTitle} • ${brandName}` : notifTitle,
+          body: notifBody,
+          icon: path.join(__dirname, 'assets', 'icon.png'),
+          silent: !config.soundEnabled
+        });
 
-      nativeNotif.on('click', () => {
-        openAndSelectChat(chatInfo);
-      });
+        nativeNotif.on('click', () => {
+          openAndSelectChat(chatInfo);
+        });
 
-      nativeNotif.show();
-    } catch (e) {
-      console.error('Error showing native notification:', e);
+        nativeNotif.show();
+      } catch (e) {
+        console.error('Error showing native notification:', e);
+      }
+    } else if (!config.popupEnabled && tray) {
+      try {
+        lastBalloonChatInfo = chatInfo || null;
+        tray.displayBalloon({
+          icon: path.join(__dirname, 'assets', 'icon.png'),
+          title: brandName ? `${notifTitle} • ${brandName}` : notifTitle,
+          content: notifBody,
+          noSound: !config.soundEnabled
+        });
+      } catch (e) {
+        console.error('Error showing Win7 tray balloon:', e);
+      }
     }
   }
 }
